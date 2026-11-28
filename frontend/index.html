@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciador de Tarefas e Livros</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Gerenciador de Tarefas e Livros</h1>
+
+    <nav class="abas">
+      <button type="button" class="aba ativa" data-aba="tarefas">Tarefas</button>
+      <button type="button" class="aba" data-aba="livros">Livros</button>
+    </nav>
+
+    <p id="mensagem" class="mensagem" hidden></p>
+
+    <!-- ===================== TAREFAS ===================== -->
+    <div id="painel-tarefas" class="painel">
+      <section class="formulario">
+        <h2 id="titulo-form-tarefa">Nova tarefa</h2>
+
+        <form id="task-form">
+          <label for="descricao">Descrição</label>
+          <input type="text" id="descricao" name="descricao" placeholder="Digite a descrição da tarefa" required>
+
+          <label for="inicio">Início do intervalo</label>
+          <input type="number" id="inicio" name="inicio" value="1" required>
+
+          <label for="fim">Fim do intervalo</label>
+          <input type="number" id="fim" name="fim" value="1000" required>
+
+          <!-- Só aparece ao editar (PUT envia o objeto completo) -->
+          <div id="campo-status" class="so-edicao" hidden>
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="PENDENTE">PENDENTE</option>
+              <option value="EM_ANDAMENTO">EM_ANDAMENTO</option>
+              <option value="CONCLUIDA">CONCLUIDA</option>
+            </select>
+          </div>
+
+          <div class="botoes-form">
+            <button type="submit" id="btn-salvar-tarefa" class="btn-cadastrar">Cadastrar tarefa</button>
+            <button type="button" id="btn-cancelar-tarefa" class="btn-secundario" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <h2>Buscar tarefa por ID</h2>
+        <form id="task-busca" class="linha">
+          <input type="number" id="busca-tarefa-id" min="1" placeholder="ID" required>
+          <button type="submit" class="btn-secundario">Buscar</button>
+        </form>
+        <div id="resultado-busca-tarefa"></div>
+      </section>
+
+      <section>
+        <div class="cabecalho-lista">
+          <h2>Tarefas cadastradas</h2>
+          <button type="button" id="btn-atualizar-tarefas" class="btn-secundario">Atualizar lista</button>
+        </div>
+        <ul id="lista-tarefas" class="lista"></ul>
+      </section>
+    </div>
+
+    <!-- ===================== LIVROS ===================== -->
+    <div id="painel-livros" class="painel" hidden>
+      <section class="formulario">
+        <h2 id="titulo-form-livro">Novo livro</h2>
+
+        <form id="book-form">
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" name="titulo" placeholder="Digite o título do livro" required>
+
+          <label for="autor">Autor</label>
+          <input type="text" id="autor" name="autor" placeholder="Digite o nome do autor" required>
+
+          <label for="ano">Ano</label>
+          <input type="number" id="ano" name="ano" value="2024" required>
+
+          <!-- Só aparece ao editar (PUT envia o objeto completo) -->
+          <div id="campo-lido" class="so-edicao linha-check" hidden>
+            <input type="checkbox" id="lido" name="lido">
+            <label for="lido">Já li este livro</label>
+          </div>
+
+          <div class="botoes-form">
+            <button type="submit" id="btn-salvar-livro" class="btn-cadastrar">Cadastrar livro</button>
+            <button type="button" id="btn-cancelar-livro" class="btn-secundario" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <h2>Buscar livro por ID</h2>
+        <form id="book-busca" class="linha">
+          <input type="number" id="busca-livro-id" min="1" placeholder="ID" required>
+          <button type="submit" class="btn-secundario">Buscar</button>
+        </form>
+        <div id="resultado-busca-livro"></div>
+      </section>
+
+      <section>
+        <div class="cabecalho-lista">
+          <h2>Livros cadastrados</h2>
+          <button type="button" id="btn-atualizar-livros" class="btn-secundario">Atualizar lista</button>
+        </div>
+        <ul id="lista-livros" class="lista"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Dependências e build
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# READMEs das subpastas (a documentação fica no README.md principal)
+backend/README.md
+frontend/README.md
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Testes
+coverage/
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
