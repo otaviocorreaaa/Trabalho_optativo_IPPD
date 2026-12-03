@@ -1,25 +1,20 @@
-// Endereço da API NestJS (backend).
 const API_URL = 'http://localhost:3000';
 const TASKS_URL = `${API_URL}/tasks`;
 const BOOKS_URL = `${API_URL}/books`;
 
-// Ordem dos status de uma tarefa, usada pelo botão "Avançar status" (PATCH).
 const PROXIMO_STATUS = {
   PENDENTE: 'EM_ANDAMENTO',
   EM_ANDAMENTO: 'CONCLUIDA',
   CONCLUIDA: 'PENDENTE',
 };
 
-// Guarda o item que está sendo editado (null = modo cadastro).
 let tarefaEmEdicao = null;
 let livroEmEdicao = null;
 
-/* =========================================================
+/* =============================================
    Funções auxiliares
-   ========================================================= */
+   ============================================= */
 
-// Faz uma requisição HTTP e devolve o JSON da resposta.
-// Se a API responder com erro (404, 500...), lança um Error com a mensagem dela.
 async function requisicao(url, metodo = 'GET', corpo) {
   const opcoes = { method: metodo, headers: {} };
 
@@ -57,14 +52,12 @@ function mostrarMensagem(texto, tipo = 'sucesso') {
 
 function mostrarErro(erro) {
   if (erro instanceof TypeError) {
-    // fetch lança TypeError quando não consegue falar com o servidor
     mostrarMensagem('Não foi possível conectar à API. O backend está rodando em http://localhost:3000?', 'erro');
   } else {
     mostrarMensagem(erro.message, 'erro');
   }
 }
 
-// Cria um elemento com classe e texto (sem innerHTML, para não interpretar HTML vindo da API).
 function criar(tag, classe, texto) {
   const elemento = document.createElement(tag);
   if (classe) elemento.className = classe;
@@ -79,9 +72,9 @@ function criarBotao(texto, classe, aoClicar) {
   return botao;
 }
 
-/* =========================================================
+/* ====================================
    TAREFAS  (/tasks)
-   ========================================================= */
+   ==================================== */
 
 // GET /tasks
 async function carregarTarefas() {
@@ -130,7 +123,6 @@ function renderizarTarefas(tarefas) {
   }
 }
 
-// Envio do formulário: POST (cadastro) ou PUT (edição)
 async function salvarTarefa(evento) {
   evento.preventDefault();
 
@@ -147,7 +139,6 @@ async function salvarTarefa(evento) {
 
   try {
     if (tarefaEmEdicao) {
-      // PUT /tasks/:id — substitui a tarefa inteira
       await requisicao(`${TASKS_URL}/${tarefaEmEdicao.id}`, 'PUT', {
         ...dados,
         status: document.getElementById('status').value,
@@ -155,7 +146,6 @@ async function salvarTarefa(evento) {
       });
       mostrarMensagem('Tarefa atualizada.');
     } else {
-      // POST /tasks — cria uma nova tarefa
       await requisicao(TASKS_URL, 'POST', dados);
       mostrarMensagem('Tarefa cadastrada.');
     }
@@ -166,7 +156,6 @@ async function salvarTarefa(evento) {
   }
 }
 
-// PATCH /tasks/:id — altera só o status
 async function avancarStatus(tarefa) {
   try {
     const novoStatus = PROXIMO_STATUS[tarefa.status] ?? 'PENDENTE';
@@ -178,7 +167,6 @@ async function avancarStatus(tarefa) {
   }
 }
 
-// DELETE /tasks/:id
 async function excluirTarefa(tarefa) {
   if (!confirm(`Excluir a tarefa "${tarefa.descricao}"?`)) return;
   try {
@@ -191,7 +179,6 @@ async function excluirTarefa(tarefa) {
   }
 }
 
-// GET /tasks/:id
 async function buscarTarefa(evento) {
   evento.preventDefault();
   const id = document.getElementById('busca-tarefa-id').value;
@@ -205,7 +192,6 @@ async function buscarTarefa(evento) {
   }
 }
 
-// Coloca os dados da tarefa no formulário para editar
 function editarTarefa(tarefa) {
   tarefaEmEdicao = tarefa;
   document.getElementById('descricao').value = tarefa.descricao;
@@ -228,11 +214,10 @@ function limparFormularioTarefa() {
   document.getElementById('btn-cancelar-tarefa').hidden = true;
 }
 
-/* =========================================================
+/* ===================================
    LIVROS  (/books)
-   ========================================================= */
+   =================================== */
 
-// GET /books
 async function carregarLivros() {
   try {
     const livros = await requisicao(BOOKS_URL);
@@ -278,7 +263,6 @@ function renderizarLivros(livros) {
   }
 }
 
-// Envio do formulário: POST (cadastro) ou PUT (edição)
 async function salvarLivro(evento) {
   evento.preventDefault();
 
@@ -290,14 +274,12 @@ async function salvarLivro(evento) {
 
   try {
     if (livroEmEdicao) {
-      // PUT /books/:id — substitui o livro inteiro
       await requisicao(`${BOOKS_URL}/${livroEmEdicao.id}`, 'PUT', {
         ...dados,
         lido: document.getElementById('lido').checked,
       });
       mostrarMensagem('Livro atualizado.');
     } else {
-      // POST /books — cria um novo livro
       await requisicao(BOOKS_URL, 'POST', dados);
       mostrarMensagem('Livro cadastrado.');
     }
@@ -308,7 +290,6 @@ async function salvarLivro(evento) {
   }
 }
 
-// PATCH /books/:id — altera só o campo "lido"
 async function alternarLido(livro) {
   try {
     await requisicao(`${BOOKS_URL}/${livro.id}`, 'PATCH', { lido: !livro.lido });
@@ -319,7 +300,6 @@ async function alternarLido(livro) {
   }
 }
 
-// DELETE /books/:id
 async function excluirLivro(livro) {
   if (!confirm(`Excluir o livro "${livro.titulo}"?`)) return;
   try {
@@ -332,7 +312,6 @@ async function excluirLivro(livro) {
   }
 }
 
-// GET /books/:id
 async function buscarLivro(evento) {
   evento.preventDefault();
   const id = document.getElementById('busca-livro-id').value;
@@ -368,9 +347,9 @@ function limparFormularioLivro() {
   document.getElementById('btn-cancelar-livro').hidden = true;
 }
 
-/* =========================================================
+/* ========================================
    Abas e eventos
-   ========================================================= */
+   ==================================== */
 
 function trocarAba(nome) {
   for (const aba of document.querySelectorAll('.aba')) {
@@ -394,6 +373,5 @@ document.getElementById('book-busca').addEventListener('submit', buscarLivro);
 document.getElementById('btn-cancelar-livro').addEventListener('click', limparFormularioLivro);
 document.getElementById('btn-atualizar-livros').addEventListener('click', carregarLivros);
 
-// Ao abrir a página, carrega as duas listas.
 carregarTarefas();
 carregarLivros();

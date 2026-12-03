@@ -1,5 +1,3 @@
-/* Garante que elementos com o atributo hidden fiquem escondidos,
-   mesmo quando outra regra define display. */
 [hidden] {
   display: none !important;
 }
